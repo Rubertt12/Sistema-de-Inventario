@@ -108,7 +108,7 @@
     if (switchHint) switchHint.textContent = login ? 'Ainda não tem uma conta?' : 'Já tem uma conta?';
     setHeader(login ? 'Acessar workspace' : 'Criar acesso', login
       ? 'Entre com seu e-mail corporativo e senha.'
-      : 'Crie uma organização ou ingresse usando um convite.');
+      : 'Preencha os dados abaixo para criar sua conta no sistema.');
   }
 
   function showForgot() {
