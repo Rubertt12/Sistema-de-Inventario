@@ -106,7 +106,7 @@
     document.getElementById('authCard')?.classList.toggle('is-register-form', !login);
     const switchHint = document.getElementById('authSwitchHint');
     if (switchHint) switchHint.textContent = login ? 'Ainda não tem uma conta?' : 'Já tem uma conta?';
-    setHeader(login ? 'Acessar workspace' : 'Criar acesso', login
+    setHeader(login ? 'Acessar sistema' : 'Criar conta', login
       ? 'Entre com seu e-mail corporativo e senha.'
       : 'Preencha os dados abaixo para criar sua conta no sistema.');
   }
