@@ -296,3 +296,31 @@ html, body { background: var(--rrn-auth-bg); }
   #formLogin #forgotPasswordButton { align-self: flex-end; }
   .auth-card { box-shadow: 0 20px 58px rgba(0,0,0,.28); }
 }
+
+
+/* Correção de visibilidade: somente o formulário ativo pode aparecer. */
+.auth-card .auth-form { display: none !important; }
+.auth-card .auth-form.active { display: flex !important; flex-direction: column; }
+.auth-card .auth-form:not(.active) { display: none !important; }
+
+/* Recuperação fica logo abaixo do botão principal de login. */
+#formLogin #forgotPasswordButton {
+  order: initial;
+  align-self: flex-end;
+  display: inline-flex;
+  width: fit-content;
+  margin: -5px 0 0;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #8bd7c8;
+}
+#formLogin #forgotPasswordButton:hover {
+  background: transparent;
+  color: #c1f4e9;
+  text-decoration: underline;
+}
+#formLogin #loginButton { order: initial; }
+#formLogin #loginMsg { order: initial; }
