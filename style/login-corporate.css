@@ -380,3 +380,34 @@ html, body { background: var(--rrn-auth-bg); }
 .auth-switcher .switch-to-login:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
 .auth-footer{margin-top:20px;padding-top:0;border:0}
 @media(max-width:520px){#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}.auth-card{width:min(100%,480px);padding:24px 20px}}
+
+
+/* Revisão final da tela Criar acesso: proporções, alinhamento e responsividade */
+#authCard.is-register-form{width:min(100%,494px);padding:36px 39px}
+#authCard.is-register-form .auth-header{margin:0 0 25px}
+#authCard.is-register-form .auth-header .eyebrow{display:block;margin-bottom:8px;color:#9aabb6;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+#authCard.is-register-form .auth-header h2{margin:0 0 5px;color:#f0f5f7;font-size:2.15rem;line-height:1.12;letter-spacing:-.045em}
+#authCard.is-register-form .auth-header p{margin:0;color:#e0e8ed;font-size:.88rem;line-height:1.45}
+#authCard.is-register-form #formRegister{display:flex;flex-direction:column;gap:14px;width:100%;margin:0}
+#authCard.is-register-form #formRegister .register-identity-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;margin:0}
+#authCard.is-register-form #formRegister .field{display:block;min-width:0;margin:0}
+#authCard.is-register-form #formRegister .field input{box-sizing:border-box;width:100%;height:46px;min-height:46px;padding:0 42px;border:1px solid rgba(149,177,194,.16);border-radius:9px;background:rgba(35,52,67,.78);color:#edf4f7;font-size:.84rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+#authCard.is-register-form #formRegister .field input::placeholder{color:#9eacb8;opacity:1}
+#authCard.is-register-form #formRegister .field input:focus{outline:0;border-color:rgba(92,190,176,.8);box-shadow:0 0 0 3px rgba(92,190,176,.12)}
+#authCard.is-register-form #formRegister .password-field{position:relative;width:100%;display:block}
+#authCard.is-register-form #formRegister .password-field input{padding-right:49px}
+#authCard.is-register-form #formRegister .password-toggle{position:absolute;top:4px;right:4px;bottom:4px;width:38px;min-width:38px;padding:0;border:0;background:transparent;color:#9aabb6;font-size:0}
+#authCard.is-register-form #formRegister .password-toggle:before{content:"◉";font-size:16px}
+#authCard.is-register-form #formRegister .btn-primary{width:100%;height:45px;min-height:45px;margin:1px 0 0;border:0;border-radius:9px;background:linear-gradient(105deg,#54b9aa,#43a99f);color:#f5fffd;font-size:.86rem;font-weight:800;box-shadow:0 7px 18px rgba(45,160,147,.16)}
+#authCard.is-register-form #formRegister .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#authCard.is-register-form #formRegister .form-message{margin:0;min-height:0;font-size:.78rem}
+#authCard.is-register-form .auth-switcher{display:flex;flex-direction:column;gap:13px;margin:19px 0 0;padding:0;border:0;background:transparent}
+#authCard.is-register-form .auth-switch-divider{display:flex;align-items:center;gap:13px;width:100%;color:#93a4af}
+#authCard.is-register-form .auth-switch-divider span{height:1px;flex:1;background:rgba(174,203,216,.16)}
+#authCard.is-register-form .auth-switch-divider em{font-size:.78rem;font-style:normal}
+#authCard.is-register-form .auth-switcher .switch-to-login{display:flex;align-items:center;justify-content:center;width:100%;height:45px;min-height:45px;margin:0;padding:0 14px;border:1px solid rgba(87,179,169,.65);border-radius:9px;background:transparent;color:#e6eff2;font-size:.82rem;font-weight:700;box-shadow:none}
+#authCard.is-register-form .auth-switcher .switch-to-login:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
+#authCard.is-register-form .auth-footer{margin:20px 0 0;padding:0;border:0;color:#82939e;font-size:.67rem}
+#authCard.is-register-form .auth-footer a{color:#a9bbc5}
+@media(max-width:900px){#authCard.is-register-form{width:min(100%,494px);padding:30px}}
+@media(max-width:520px){#authCard.is-register-form{width:100%;padding:24px 20px}#authCard.is-register-form .auth-header{margin-bottom:20px}#authCard.is-register-form .auth-header h2{font-size:1.85rem}#authCard.is-register-form #formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}}
