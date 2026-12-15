@@ -8,7 +8,7 @@
   const requestedSlug = params.get('org');
   const panel = () => document.querySelector('.brand-panel');
   const DEFAULT_LOGIN_BACKGROUND = 'https://images.pexels.com/photos/4484072/pexels-photo-4484072.jpeg?auto=compress&cs=tinysrgb&w=1800';
-  const REGISTER_BACKGROUND = DEFAULT_LOGIN_BACKGROUND;
+  const REGISTER_BACKGROUND = 'https://images.pexels.com/photos/4484071/pexels-photo-4484071.jpeg?auto=compress&cs=tinysrgb&w=1800';
 
   function hexToRgba(hex, alpha) {
     const raw = String(hex || '#163A4D').replace('#', '').trim();
