@@ -38,8 +38,13 @@
 
   document.querySelectorAll('[data-toggle]').forEach(button => button.addEventListener('click', () => {
     const input = $(button.dataset.toggle);
-    input.type = input.type === 'password' ? 'text' : 'password';
-    button.textContent = input.type === 'password' ? 'Mostrar' : 'Ocultar';
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    button.classList.toggle('is-visible', visible);
+    button.setAttribute('aria-pressed', String(visible));
+    const label = visible ? 'Ocultar senha' : 'Mostrar senha';
+    button.setAttribute('aria-label', label);
+    button.title = label;
   }));
 
   const emailFromQuery = params.get('email');
