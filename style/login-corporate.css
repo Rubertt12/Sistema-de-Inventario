@@ -201,213 +201,61 @@ html, body { background: var(--rrn-auth-bg); }
 }
 
 
-/* Polimento visual da autenticação — sem alterar a geometria/animação dos painéis */
-#formLogin {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-#formLogin .field,
-#formRegister .field {
-  gap: 8px;
-}
-#formLogin .rrn-auth-link,
-#formLogin #forgotPasswordButton {
-  order: 3;
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-  margin: -2px 0 0;
-  padding: 4px 12px;
-  border: 1px solid rgba(101,197,181,.22);
-  border-radius: 999px;
-  color: #8bd7c8;
-  background: rgba(101,197,181,.07);
-  font-size: .78rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
-}
-#formLogin .rrn-auth-link:hover,
-#formLogin #forgotPasswordButton:hover {
-  border-color: rgba(101,197,181,.48);
-  color: #c1f4e9;
-  background: rgba(101,197,181,.14);
-}
-#formLogin #loginButton {
-  order: 4;
-  width: 100%;
-}
-#formLogin #loginMsg {
-  order: 5;
-}
-.auth-card {
-  border: 1px solid rgba(164,196,211,.18);
-  box-shadow: 0 26px 76px rgba(0,0,0,.30), 0 1px 0 rgba(255,255,255,.045) inset;
-}
-.auth-header h2 {
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-.auth-tabs {
-  border: 1px solid rgba(164,196,211,.13);
-  background: rgba(4,13,20,.64);
-}
-.auth-tab {
-  min-height: 45px;
-  border-radius: 10px;
-  font-weight: 750;
-}
-.field input {
-  min-height: 50px;
-  border-radius: 12px;
-}
-.password-field {
-  align-items: stretch;
-}
-.password-toggle {
-  min-width: 66px;
-  border-radius: 10px;
-  font-weight: 700;
-}
-.btn-primary {
-  min-height: 51px;
-  border-radius: 12px;
-  font-weight: 800;
-  letter-spacing: .01em;
-}
-.btn-primary:focus-visible,
-.auth-tab:focus-visible,
-.rrn-auth-link:focus-visible,
-.password-toggle:focus-visible {
-  outline: 3px solid rgba(101,197,181,.45);
-  outline-offset: 3px;
-}
-.auth-footer {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-}
-@media (max-width: 900px) {
-  #formLogin { gap: 13px; }
-  #formLogin .rrn-auth-link,
-  #formLogin #forgotPasswordButton { align-self: flex-end; }
-  .auth-card { box-shadow: 0 20px 58px rgba(0,0,0,.28); }
-}
 
-
-/* Correção de visibilidade: somente o formulário ativo pode aparecer. */
-.auth-card .auth-form { display: none !important; }
-.auth-card .auth-form.active { display: flex !important; flex-direction: column; }
-.auth-card .auth-form:not(.active) { display: none !important; }
-
-/* Recuperação fica logo abaixo do botão principal de login. */
-#formLogin #forgotPasswordButton {
-  order: initial;
-  align-self: flex-end;
-  display: inline-flex;
-  width: fit-content;
-  margin: -5px 0 0;
-  padding: 3px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #8bd7c8;
-}
-#formLogin #forgotPasswordButton:hover {
-  background: transparent;
-  color: #c1f4e9;
-  text-decoration: underline;
-}
-#formLogin #loginButton { order: initial; }
-#formLogin #loginMsg { order: initial; }
-
-
-/* Alternador inferior inspirado no layout de referência */
-.auth-switcher{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 8px;margin:22px 0 0;padding:17px 0 0;border:0;border-top:1px solid rgba(174,203,216,.12);border-radius:0;background:transparent;color:#94a6b2;font-size:.82rem}.auth-switcher .auth-tab{min-height:auto;padding:3px 2px;border:0;border-radius:0;color:#78cbbb;background:transparent;box-shadow:none;font-size:.82rem;font-weight:800}.auth-switcher .auth-tab:hover{color:#b4eee3;text-decoration:underline;background:transparent}.auth-switcher .auth-tab.active{display:none}.auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:4px}.auth-switcher #authSwitchHint{color:#94a6b2}@media(max-width:520px){.auth-switcher{margin-top:18px;padding-top:15px}}
-
-
-/* Cadastro conforme referência: identidade em duas colunas e ação secundária contornada */
-.auth-card{width:min(100%,494px);padding:clamp(28px,3vw,40px);border-radius:24px}
-.auth-header{margin-bottom:26px}
-#formRegister{gap:14px}
-#formRegister .register-identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#formRegister .field input{min-height:46px}
-#formRegister .password-field{position:relative}
-#formRegister .password-field input{padding-right:58px}
-#formRegister .password-toggle{position:absolute;right:5px;top:5px;bottom:5px;min-width:42px;padding:0 7px;border:0;background:transparent;color:#91a6b3;font-size:0}
-#formRegister .password-toggle:before{content:"◉";font-size:16px}
-#formRegister .terms-check{font-size:.72rem;display:flex;align-items:flex-start;gap:8px}
-.register-extra{padding:1px 0;color:#9eb0bb;font-size:.75rem}
-.register-extra summary{cursor:pointer;color:#8ccfc2;font-weight:650}
-.register-extra .field{margin-top:10px}
-.auth-switcher{display:flex;flex-direction:column;gap:14px;margin:20px 0 0;padding:0;border:0;background:transparent}
-.auth-switch-divider{display:flex;align-items:center;gap:13px;width:100%;color:#8b9ba6}
-.auth-switch-divider span{height:1px;flex:1;background:rgba(174,203,216,.16)}
-.auth-switch-divider em{font-style:normal;font-size:.8rem}
-.auth-switcher .auth-tab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;padding:0 15px;border:1px solid rgba(101,197,181,.55);border-radius:10px;color:#e4f0f3;background:transparent;box-shadow:none;font-size:.83rem;font-weight:700}
-.auth-switcher .auth-tab:hover{border-color:#83ddcf;color:#fff;background:rgba(101,197,181,.08);text-decoration:none}
-.auth-switcher .auth-tab.active{display:none}
-.auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:3px}
-.auth-footer{margin-top:20px;padding-top:0;border:0;font-size:.68rem}
-@media(max-width:520px){.auth-card{width:min(100%,480px);padding:24px 20px}.auth-header{margin-bottom:20px}#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}}
-
-
-/* Ajuste fiel ao print enviado — formulário de cadastro */
-.auth-card{width:min(100%,494px);padding:clamp(28px,3vw,40px);border-radius:24px}
-#authTitle{font-size:clamp(2rem,2.5vw,2.25rem)}
-#authSubtitle{color:#e2e9ed;font-size:.9rem}
-#formRegister{gap:14px}
-#formRegister .register-identity-grid{grid-template-columns:1fr 1fr;gap:14px}
-#formRegister .field{min-width:0}
-#formRegister .field input{height:46px;min-height:46px;padding-left:43px;border-radius:9px;background-color:rgba(40,57,72,.76)}
+/* RRN Manager — estilos finais limpos para autenticação */
+:root{--rrn-auth-bg:#0b141b;--rrn-auth-card:#14212b;--rrn-auth-border:rgba(174,203,216,.16);--rrn-auth-text:#edf4f7;--rrn-auth-muted:#9aabb6;--rrn-auth-accent:#58b9aa}
+html,body{background:var(--rrn-auth-bg)}
+.auth-shell{background:var(--rrn-auth-bg);color:var(--rrn-auth-text);isolation:isolate}
+.brand-panel{padding:clamp(28px,4vw,64px);background-color:#173b62;background-blend-mode:normal}
+.brand-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,16,29,.08),rgba(4,16,29,.36))}
+.brand-mark{position:relative;z-index:1;display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid rgba(220,240,250,.2);border-radius:14px;background:rgba(7,24,40,.34);backdrop-filter:blur(10px)}
+.brand-mark img{width:34px;height:34px;object-fit:contain}
+.brand-copy{position:relative;z-index:1;max-width:650px}
+.brand-copy .eyebrow{display:inline-flex;margin-bottom:15px;color:#f2bf4f;font-size:.69rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.brand-copy h1{max-width:610px;font-size:clamp(2.25rem,4.1vw,4.25rem);line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+.brand-copy p{max-width:530px;margin-top:20px;color:rgba(239,247,252,.88);font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.7}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,64px);background:radial-gradient(ellipse at 85% 12%,rgba(54,119,139,.12),transparent 38%),linear-gradient(145deg,#0b141c,#080f15 70%)}
+.auth-card{box-sizing:border-box;width:min(100%,494px);padding:36px 39px;border:1px solid var(--rrn-auth-border);border-radius:22px;background:rgba(20,32,42,.97);box-shadow:0 26px 76px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(18px);transition:transform .35s ease,box-shadow .35s ease}
+.auth-header{margin:0 0 25px}
+.auth-header .eyebrow{display:block;margin-bottom:8px;color:#9aabb6;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.auth-header h2{margin:0 0 5px;color:#f0f5f7;font-family:Manrope,Inter,sans-serif;font-size:2.15rem;line-height:1.12;letter-spacing:-.045em}
+.auth-header p{margin:0;color:#d5dfe4;font-size:.88rem;line-height:1.5}
+.auth-card .auth-form{display:none!important;flex-direction:column;gap:14px;width:100%;margin:0}
+.auth-card .auth-form.active{display:flex!important}
+#formRegister .register-identity-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;margin:0}
+#formRegister .field{position:relative;display:block;min-width:0;margin:0}
 #formRegister .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#formRegister .icon-field{position:relative}
-#formRegister .icon-field:before{content:"";position:absolute;z-index:2;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);opacity:.8;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+#formRegister .icon-field:before{content:"";position:absolute;z-index:2;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);opacity:.78;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
 #formRegister .icon-user:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
 #formRegister .icon-email:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E")}
 #formRegister .icon-lock:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
-#formRegister .password-field input{padding-right:54px}
-#formRegister .password-toggle{right:5px;top:5px;bottom:5px;min-width:38px}
-#formRegister .btn-primary{margin-top:1px}
-#formRegister .form-message{margin:0}
-.auth-switcher{gap:14px;margin-top:20px}
-.auth-switch-divider{gap:13px}
-.auth-switcher .switch-to-login{min-height:45px;border:1px solid rgba(101,197,181,.55);border-radius:9px;background:transparent;color:#edf6fa}
-.auth-switcher .switch-to-login:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
-.auth-footer{margin-top:20px;padding-top:0;border:0}
-@media(max-width:520px){#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}.auth-card{width:min(100%,480px);padding:24px 20px}}
-
-
-/* Revisão final da tela Criar acesso: proporções, alinhamento e responsividade */
-#authCard.is-register-form{width:min(100%,494px);padding:36px 39px}
-#authCard.is-register-form .auth-header{margin:0 0 25px}
-#authCard.is-register-form .auth-header .eyebrow{display:block;margin-bottom:8px;color:#9aabb6;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
-#authCard.is-register-form .auth-header h2{margin:0 0 5px;color:#f0f5f7;font-size:2.15rem;line-height:1.12;letter-spacing:-.045em}
-#authCard.is-register-form .auth-header p{margin:0;color:#e0e8ed;font-size:.88rem;line-height:1.45}
-#authCard.is-register-form #formRegister{display:flex;flex-direction:column;gap:14px;width:100%;margin:0}
-#authCard.is-register-form #formRegister .register-identity-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;margin:0}
-#authCard.is-register-form #formRegister .field{display:block;min-width:0;margin:0}
-#authCard.is-register-form #formRegister .field input{box-sizing:border-box;width:100%;height:46px;min-height:46px;padding:0 42px;border:1px solid rgba(149,177,194,.16);border-radius:9px;background:rgba(35,52,67,.78);color:#edf4f7;font-size:.84rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
-#authCard.is-register-form #formRegister .field input::placeholder{color:#9eacb8;opacity:1}
-#authCard.is-register-form #formRegister .field input:focus{outline:0;border-color:rgba(92,190,176,.8);box-shadow:0 0 0 3px rgba(92,190,176,.12)}
-#authCard.is-register-form #formRegister .password-field{position:relative;width:100%;display:block}
-#authCard.is-register-form #formRegister .password-field input{padding-right:49px}
-#authCard.is-register-form #formRegister .password-toggle{position:absolute;top:4px;right:4px;bottom:4px;width:38px;min-width:38px;padding:0;border:0;background:transparent;color:#9aabb6;font-size:0}
-#authCard.is-register-form #formRegister .password-toggle:before{content:"◉";font-size:16px}
-#authCard.is-register-form #formRegister .btn-primary{width:100%;height:45px;min-height:45px;margin:1px 0 0;border:0;border-radius:9px;background:linear-gradient(105deg,#54b9aa,#43a99f);color:#f5fffd;font-size:.86rem;font-weight:800;box-shadow:0 7px 18px rgba(45,160,147,.16)}
-#authCard.is-register-form #formRegister .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
-#authCard.is-register-form #formRegister .form-message{margin:0;min-height:0;font-size:.78rem}
-#authCard.is-register-form .auth-switcher{display:flex;flex-direction:column;gap:13px;margin:19px 0 0;padding:0;border:0;background:transparent}
-#authCard.is-register-form .auth-switch-divider{display:flex;align-items:center;gap:13px;width:100%;color:#93a4af}
-#authCard.is-register-form .auth-switch-divider span{height:1px;flex:1;background:rgba(174,203,216,.16)}
-#authCard.is-register-form .auth-switch-divider em{font-size:.78rem;font-style:normal}
-#authCard.is-register-form .auth-switcher .switch-to-login{display:flex;align-items:center;justify-content:center;width:100%;height:45px;min-height:45px;margin:0;padding:0 14px;border:1px solid rgba(87,179,169,.65);border-radius:9px;background:transparent;color:#e6eff2;font-size:.82rem;font-weight:700;box-shadow:none}
-#authCard.is-register-form .auth-switcher .switch-to-login:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
-#authCard.is-register-form .auth-footer{margin:20px 0 0;padding:0;border:0;color:#82939e;font-size:.67rem}
-#authCard.is-register-form .auth-footer a{color:#a9bbc5}
-@media(max-width:900px){#authCard.is-register-form{width:min(100%,494px);padding:30px}}
-@media(max-width:520px){#authCard.is-register-form{width:100%;padding:24px 20px}#authCard.is-register-form .auth-header{margin-bottom:20px}#authCard.is-register-form .auth-header h2{font-size:1.85rem}#authCard.is-register-form #formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}}
+#formRegister .field input{box-sizing:border-box;width:100%;height:46px;min-height:46px;padding:0 14px 0 42px;border:1px solid rgba(149,177,194,.17);border-radius:9px;background:rgba(35,52,67,.78);color:#edf4f7;font-size:.84rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+#formRegister .field input::placeholder{color:#9eacb8;opacity:1}
+#formRegister .field input:focus{outline:0;border-color:rgba(92,190,176,.8);box-shadow:0 0 0 3px rgba(92,190,176,.12)}
+#formLogin .field{display:flex;flex-direction:column;gap:8px}
+#formLogin .field>span{color:#b7c5cd;font-size:.79rem;font-weight:650}
+#formLogin .field input{box-sizing:border-box;width:100%;height:48px;min-height:48px;padding:0 14px;border:1px solid rgba(149,177,194,.17);border-radius:9px;background:rgba(35,52,67,.78);color:#edf4f7}
+.password-field{position:relative;display:block;width:100%}
+.password-field input{box-sizing:border-box;width:100%;min-width:0;padding-right:48px!important}
+#formRegister .password-toggle,#formLogin .password-toggle{position:absolute;top:4px;right:4px;bottom:4px;width:38px;min-width:38px;padding:0;border:0;border-radius:7px;background:transparent;color:#9aabb6;font-size:0}
+#formRegister .password-toggle:before,#formLogin .password-toggle:before{content:"";display:block;width:18px;height:18px;margin:auto;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+#formRegister .btn-primary,#formLogin .btn-primary{display:flex;align-items:center;justify-content:center;width:100%;height:45px;min-height:45px;margin:1px 0 0;border:0;border-radius:9px;background:linear-gradient(105deg,#54b9aa,#43a99f);color:#f5fffd;font-size:.86rem;font-weight:800;box-shadow:0 7px 18px rgba(45,160,147,.16)}
+#formRegister .btn-primary:hover,#formLogin .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.form-message{min-height:0;margin:0;color:#a9c6c6;font-size:.78rem}
+#formLogin{gap:14px}
+#formLogin #forgotPasswordButton{align-self:flex-end;display:inline-flex;width:fit-content;margin:-5px 0 0;padding:3px 0;border:0;background:transparent;color:#8bd7c8;font-size:.78rem}
+.auth-switcher{display:flex;flex-direction:column;gap:13px;margin:19px 0 0;padding:0;border:0;background:transparent}
+.auth-switch-divider{display:flex;align-items:center;gap:13px;width:100%;color:#93a4af}
+.auth-switch-divider span{height:1px;flex:1;background:rgba(174,203,216,.16)}
+.auth-switch-divider em{font-size:.78rem;font-style:normal}
+.auth-switcher .auth-tab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:45px;min-height:45px;margin:0;padding:0 14px;border:1px solid rgba(87,179,169,.65);border-radius:9px;background:transparent;color:#e6eff2;font-size:.82rem;font-weight:700;box-shadow:none}
+.auth-switcher .auth-tab:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
+.auth-switcher .auth-tab.active{display:none}
+.auth-footer{display:flex;justify-content:center;gap:9px;margin:20px 0 0;padding:0;border:0;color:#82939e;font-size:.67rem}
+.auth-footer a{color:#a9bbc5}
+.auth-footer .footer-separator,.auth-footer span:last-child{display:none}
+.auth-footer:after{content:"Gestão de ativos e inventário";color:#82939e}
+.mobile-brand{display:none}
+@media(max-width:900px){.auth-shell{display:block;overflow:visible}.brand-panel{display:none}.auth-panel{position:relative;left:auto;top:auto;bottom:auto;width:100%;min-height:100dvh;padding:24px 16px;transform:none!important}.auth-shell.is-register .auth-panel{transform:none!important}.auth-card{width:min(100%,494px);padding:30px}.mobile-brand{display:flex;align-items:center;gap:10px;margin-bottom:23px;color:#eff8fa;font-weight:800}.mobile-brand img{width:34px;height:34px;object-fit:contain}}
+@media(max-width:520px){.auth-card{padding:24px 20px}.auth-header{margin-bottom:20px}.auth-header h2{font-size:1.9rem}#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}.auth-switcher{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.brand-panel,.auth-panel,.auth-card,.auth-tab,.btn-primary,.field input{transition:none!important}}
