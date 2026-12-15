@@ -8,14 +8,7 @@
     const register = mode === 'register';
     shell.classList.toggle('is-register', register);
 
-    const brandTitle = document.getElementById('brandTitle');
-    const brandSubtitle = document.getElementById('brandSubtitle');
-    if (brandTitle) brandTitle.textContent = register
-      ? 'Organize seu patrimônio desde o primeiro acesso'
-      : 'Controle patrimonial com mais organização e eficiência';
-    if (brandSubtitle) brandSubtitle.textContent = register
-      ? 'Cadastre sua organização e comece a centralizar equipamentos, responsáveis, setores e movimentações em um só lugar.'
-      : 'Gerencie equipamentos, responsáveis, setores e movimentações com praticidade e visão centralizada.';
+    // O conteúdo institucional do painel permanece igual nos dois modos.
   }
 
   document.addEventListener('click', event => {
