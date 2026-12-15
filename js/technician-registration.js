@@ -117,10 +117,14 @@
     const name = $('registerName')?.value.trim();
     const email = $('registerEmail')?.value.trim().toLowerCase();
     const password = $('registerPassword')?.value || '';
+    const passwordConfirm = $('registerPasswordConfirm')?.value || '';
     const inviteCode = $('registerInvite')?.value.trim() || '';
 
     if (!name || !email || password.length < 8) {
       return setMessage('Preencha nome, e-mail e uma senha com pelo menos 8 caracteres.', 'error');
+    }
+    if (password !== passwordConfirm) {
+      return setMessage('As senhas não conferem.', 'error');
     }
     if (!$('acceptTerms')?.checked) {
       return setMessage('Confirme os dados para solicitar seu acesso.', 'error');
