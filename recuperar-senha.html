@@ -41,7 +41,15 @@
     .field input:focus{border-color:rgba(101,197,181,.78);background:rgba(35,52,67,.95);box-shadow:0 0 0 4px rgba(101,197,181,.11)}
     .password-wrap{position:relative}
     .password-wrap input{padding-right:78px}
-    .toggle{position:absolute;top:50%;right:12px;transform:translateY(-50%);border:0;background:transparent;color:var(--mint-light);font-size:.72rem;font-weight:750;cursor:pointer}
+    .toggle{position:absolute;top:50%;right:10px;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;background:transparent;color:#91a9b2;cursor:pointer;transition:color .22s,background .22s}
+    .toggle:hover,.toggle:focus-visible{color:var(--mint-light);background:rgba(101,197,181,.10);outline:none}
+    .toggle svg{width:21px;height:21px;overflow:visible}
+    .toggle .eye-pupil{transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+    .toggle .eye-slash{stroke-dasharray:24;stroke-dashoffset:0;transition:stroke-dashoffset .3s ease,opacity .2s ease}
+    .toggle.is-visible .eye-slash{stroke-dashoffset:24;opacity:0}
+    .toggle.is-visible .eye-pupil{transform:scale(1.22)}
+    .toggle:active svg{transform:scale(.88)}
+    .toggle svg{transition:transform .18s ease}
     .primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 18px;border:0;border-radius:11px;background:linear-gradient(105deg,#55b9aa,#3fa597);color:#f5fffd;font:800 .84rem Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(45,160,147,.17);transition:transform .2s,filter .2s}
     .primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
     .primary:disabled{opacity:.62;cursor:wait;transform:none}
@@ -88,8 +96,8 @@
           <h2>Crie uma nova senha.</h2>
           <p class="intro">Escolha uma senha forte para proteger seu acesso ao RRN Manager.</p>
           <form id="resetForm" novalidate>
-            <div class="field"><label for="newPassword">Nova senha</label><div class="password-wrap"><input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" required><button class="toggle" type="button" data-toggle="newPassword">Mostrar</button></div></div>
-            <div class="field"><label for="confirmPassword">Confirme a nova senha</label><div class="password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Digite a senha novamente" required><button class="toggle" type="button" data-toggle="confirmPassword">Mostrar</button></div></div>
+            <div class="field"><label for="newPassword">Nova senha</label><div class="password-wrap"><input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" required><button class="toggle" type="button" data-toggle="newPassword" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle class="eye-pupil" cx="12" cy="12" r="2.7"/><path class="eye-slash" d="M4 20 20 4"/></svg></button></div></div>
+            <div class="field"><label for="confirmPassword">Confirme a nova senha</label><div class="password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Digite a senha novamente" required><button class="toggle" type="button" data-toggle="confirmPassword" aria-label="Mostrar confirmação" aria-pressed="false" title="Mostrar confirmação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle class="eye-pupil" cx="12" cy="12" r="2.7"/><path class="eye-slash" d="M4 20 20 4"/></svg></button></div></div>
             <button class="primary" id="saveButton" type="submit">Salvar nova senha <span aria-hidden="true" style="margin-left:9px">→</span></button>
             <p class="message" id="resetMessage" role="status" aria-live="polite"></p>
           </form>
