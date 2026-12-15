@@ -64,3 +64,136 @@
 :root:not([data-theme="dark"]) .auth-card:has(.rrn-mfa-form.active) .auth-footer:after{color:#52636B!important}
 :root:not([data-theme="dark"]) .auth-card:has(.rrn-mfa-form.active) #mfaChallengeCode,
 :root:not([data-theme="dark"]) .auth-card:has(.rrn-mfa-form.active) #mfaEnrollCode{color:#163A4D!important;background:#FFFFFF!important;-webkit-text-fill-color:#163A4D!important}
+
+
+/* NOVO VISUAL MFA — painel de verificação premium */
+.auth-card:has(#formMfaChallenge.active){
+  width:min(100%,590px)!important;
+  padding:30px 34px!important;
+  border-radius:26px!important;
+  background:linear-gradient(155deg,#ffffff 0%,#f7fbfa 100%)!important;
+  border:1px solid rgba(29,91,87,.12)!important;
+  box-shadow:0 30px 90px rgba(17,55,66,.16),0 3px 10px rgba(17,55,66,.04)!important;
+}
+.auth-card:has(#formMfaChallenge.active)>.auth-header{display:none!important}
+#formMfaChallenge.rrn-mfa-challenge{
+  display:flex;flex-direction:column;gap:15px!important;
+  padding:0!important;
+}
+#formMfaChallenge .rrn-mfa-topline{
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  gap:14px;padding:15px 17px!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:18px!important;
+  background:linear-gradient(112deg,#102f3b 0%,#174d50 58%,#20766b 100%)!important;
+  box-shadow:0 12px 28px rgba(19,76,75,.18);
+}
+#formMfaChallenge .rrn-mfa-topline:after{
+  content:"";position:absolute;width:150px;height:150px;right:-38px;top:-86px;
+  border:1px solid rgba(255,255,255,.13);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+#formMfaChallenge .rrn-mfa-security-icon{
+  width:46px!important;height:46px!important;flex:0 0 46px!important;
+  border:1px solid rgba(190,255,235,.25)!important;border-radius:15px!important;
+  background:rgba(218,255,241,.12)!important;box-shadow:inset 0 1px rgba(255,255,255,.16)!important;
+}
+#formMfaChallenge .rrn-mfa-security-icon:before{
+  left:14px;top:11px;width:17px;height:20px;border:1.8px solid #b9f4df;
+}
+#formMfaChallenge .rrn-mfa-security-icon:after{left:20px;top:17px;background:#b9f4df}
+#formMfaChallenge .rrn-mfa-security-icon span{left:22px;top:22px;background:#b9f4df}
+#formMfaChallenge .rrn-mfa-topline>div{gap:5px!important}
+#formMfaChallenge .rrn-mfa-topline strong{color:#f3fffb!important;font-size:.94rem!important;font-weight:800!important}
+#formMfaChallenge .rrn-mfa-topline small{color:#a9dfd1!important;font-size:.61rem!important;letter-spacing:.13em!important}
+#formMfaChallenge .rrn-mfa-intro{
+  align-items:center!important;gap:7px!important;padding:5px 8px 0!important;text-align:center!important;
+}
+#formMfaChallenge .rrn-mfa-intro h3{
+  color:#153b46!important;font-size:1.65rem!important;font-weight:850!important;
+  letter-spacing:-.055em!important;line-height:1.12!important;
+}
+#formMfaChallenge .rrn-mfa-intro>p:not(#mfaChallengeCountdown){
+  max-width:390px!important;color:#63777c!important;font-size:.82rem!important;line-height:1.55!important;
+}
+#formMfaChallenge #mfaChallengeCountdown{
+  display:inline-flex!important;align-items:center;gap:8px;
+  margin:5px 0 0!important;padding:7px 13px!important;border:1px solid #dcebe6!important;
+  border-radius:999px!important;background:#eff7f3!important;color:#267563!important;
+  font-size:.72rem!important;font-weight:800!important;font-variant-numeric:tabular-nums;
+}
+#formMfaChallenge #mfaChallengeCountdown:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#35a886;
+  box-shadow:0 0 0 4px rgba(53,168,134,.12);
+}
+#formMfaChallenge .field{
+  display:grid;gap:9px!important;padding:15px 16px!important;
+  border:1px solid #e3ece9!important;border-radius:17px!important;background:#f7faf9!important;
+}
+#formMfaChallenge .field>span{
+  color:#23464c!important;font-size:.78rem!important;font-weight:800!important;
+}
+#formMfaChallenge #mfaChallengeCode{
+  height:62px!important;min-height:62px!important;border:1.5px solid #d2e3dd!important;
+  border-radius:13px!important;background:#fff!important;color:#153b46!important;
+  font:800 1.75rem/1 Inter,system-ui,sans-serif!important;letter-spacing:.48em!important;
+  text-align:center!important;padding:0 0 0 .48em!important;
+  box-shadow:inset 0 2px 5px rgba(23,65,61,.035)!important;
+}
+#formMfaChallenge #mfaChallengeCode:focus{
+  border-color:#29977d!important;outline:0!important;
+  box-shadow:0 0 0 4px rgba(41,151,125,.13),0 8px 22px rgba(28,105,86,.07)!important;
+}
+#formMfaChallenge #mfaChallengeCode::placeholder{color:#b7c8c3!important;opacity:1}
+#formMfaChallenge .field>small{
+  margin:0!important;color:#7b8d8c!important;font-size:.69rem!important;text-align:center!important;
+}
+#formMfaChallenge #mfaChallengeButton{
+  height:51px!important;min-height:51px!important;border:0!important;border-radius:13px!important;
+  background:linear-gradient(105deg,#16866f,#27a486)!important;color:#fff!important;
+  font-size:.88rem!important;font-weight:850!important;letter-spacing:.01em;
+  box-shadow:0 10px 22px rgba(27,143,116,.22),inset 0 1px rgba(255,255,255,.2)!important;
+}
+#formMfaChallenge #mfaChallengeButton:after{border-color:#fff!important}
+#formMfaChallenge #mfaChallengeButton:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#formMfaChallenge .rrn-mfa-trust{
+  align-items:center!important;padding:10px 12px!important;border:1px solid #e4eeea!important;
+  border-radius:12px!important;background:#f4f8f6!important;color:#687d79!important;
+  font-size:.68rem!important;line-height:1.45!important;
+}
+#formMfaChallenge .rrn-mfa-check{background:#dff3e9!important;color:#198264!important}
+#formMfaChallenge [data-mfa-signout]{
+  margin:0!important;padding:5px 10px!important;color:#728783!important;
+  font-size:.73rem!important;font-weight:700!important;
+}
+#formMfaChallenge [data-mfa-signout]:hover{color:#1c7565!important;background:#edf6f2!important}
+#formMfaChallenge #mfaChallengeMsg{min-height:0;margin:0!important;font-size:.74rem!important}
+:root[data-theme="dark"] .auth-card:has(#formMfaChallenge.active){
+  background:linear-gradient(155deg,#17272d 0%,#101c22 100%)!important;
+  border-color:rgba(122,205,177,.17)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.48)!important;
+}
+:root[data-theme="dark"] #formMfaChallenge .rrn-mfa-intro h3{color:#effaf6!important}
+:root[data-theme="dark"] #formMfaChallenge .rrn-mfa-intro>p:not(#mfaChallengeCountdown){color:#a6bbb7!important}
+:root[data-theme="dark"] #formMfaChallenge #mfaChallengeCountdown{background:#1b3533!important;border-color:#2a5148!important;color:#9ce0c8!important}
+:root[data-theme="dark"] #formMfaChallenge .field{background:#142329!important;border-color:#294047!important}
+:root[data-theme="dark"] #formMfaChallenge .field>span{color:#d9ebe5!important}
+:root[data-theme="dark"] #formMfaChallenge #mfaChallengeCode{
+  background:#0c191f!important;border-color:#31534f!important;color:#f0fff9!important;
+  -webkit-text-fill-color:#f0fff9!important;
+}
+:root[data-theme="dark"] #formMfaChallenge #mfaChallengeCode::placeholder{color:#617c79!important}
+:root[data-theme="dark"] #formMfaChallenge .field>small{color:#8ca49e!important}
+:root[data-theme="dark"] #formMfaChallenge .rrn-mfa-trust{background:#172a2b!important;border-color:#294541!important;color:#a2bcb4!important}
+:root[data-theme="dark"] #formMfaChallenge .rrn-mfa-check{background:#20483d!important;color:#9be1c4!important}
+:root[data-theme="dark"] #formMfaChallenge [data-mfa-signout]{color:#a4bbb5!important}
+@media(max-width:600px){
+  .auth-card:has(#formMfaChallenge.active){width:100%!important;padding:22px 18px!important;border-radius:21px!important}
+  #formMfaChallenge.rrn-mfa-challenge{gap:12px!important}
+  #formMfaChallenge .rrn-mfa-topline{padding:13px!important;border-radius:15px!important}
+  #formMfaChallenge .rrn-mfa-security-icon{width:42px!important;height:42px!important;flex-basis:42px!important}
+  #formMfaChallenge .rrn-mfa-intro h3{font-size:1.42rem!important}
+  #formMfaChallenge .rrn-mfa-intro>p:not(#mfaChallengeCountdown){font-size:.76rem!important}
+  #formMfaChallenge .field{padding:12px!important}
+  #formMfaChallenge #mfaChallengeCode{height:57px!important;min-height:57px!important;font-size:1.55rem!important;letter-spacing:.4em!important;padding-left:.4em!important}
+}
