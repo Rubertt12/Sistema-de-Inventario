@@ -88,7 +88,7 @@
     const { data, error } = await client.rpc('get_public_tenant_branding_v2', { p_slug: requestedSlug });
     if (error) return console.warn('RRN background mode:', error.message || error);
     const brand = Array.isArray(data) ? data[0] : data;
-    if (brand) applyBrandBackground(brand, true);
+    if (brand) applyBrandBackground(brand, false);
   }
 
   window.addEventListener('rrn:tenantbranding', event => {
