@@ -80,14 +80,24 @@
         <p class="form-message" id="resetPasswordMsg" role="status"></p>
       </form>
       <form id="formMfaChallenge" class="auth-form rrn-mfa-form rrn-mfa-challenge" novalidate>
-        <div class="rrn-mfa-topline"><span class="rrn-mfa-security-icon" aria-hidden="true"><span></span></span><div><strong>Autenticação em duas etapas</strong><small>SEGURANÇA DA CONTA · ETAPA 2 DE 2</small></div></div>
-        <div class="rrn-mfa-intro"><h3>Confirme sua identidade</h3><p>Abra seu aplicativo autenticador e informe o código temporário de 6 dígitos para continuar.</p><p id="mfaChallengeCountdown" role="timer" aria-live="polite" style="font-weight:600;text-align:center;margin-top:10px">Tempo restante: 02:00</p></div>
-        <div id="mfaFactorField" class="rrn-mfa-factor" hidden><select id="mfaFactorSelect" aria-label="Dispositivo de autenticação"></select></div>
-        <label class="field"><span>Código de autenticação</span><input id="mfaChallengeCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" required><small>Abra seu aplicativo autenticador e informe o código atual de 6 dígitos.</small></label>
-        <button type="submit" class="btn-primary" id="mfaChallengeButton">Verificar e entrar</button>
-        <div class="rrn-mfa-trust"><span class="rrn-mfa-check" aria-hidden="true">✓</span><span>O código é válido por alguns segundos e muda automaticamente.</span></div>
-        <button type="button" class="rrn-auth-link" data-mfa-signout>Sair desta conta</button>
-        <p class="form-message" id="mfaChallengeMsg" role="status"></p>
+        <aside class="mfa-side-rail">
+          <div class="mfa-brand-symbol" aria-hidden="true"><span></span><i></i></div>
+          <span class="mfa-side-kicker">RRN SECURITY</span>
+          <h3>Uma etapa extra.<br><em>Mais proteção.</em></h3>
+          <p>Estamos quase lá. Confirme que é você para liberar seu ambiente de trabalho.</p>
+          <div class="mfa-step-track"><span class="done">01 <b>Senha validada</b></span><span class="current">02 <b>Verificação segura</b></span></div>
+          <div class="mfa-side-foot"><span class="mfa-pulse"></span> CONEXÃO PROTEGIDA</div>
+        </aside>
+        <section class="mfa-main-stage">
+          <div class="mfa-main-top"><span>VERIFICAÇÃO DE IDENTIDADE</span><span class="mfa-step-count">02 / 02</span></div>
+          <div class="mfa-heading"><span class="mfa-heading-icon" aria-hidden="true">✳</span><h2>Digite seu código</h2><p>Abra o aplicativo autenticador no celular e informe o código de seis dígitos exibido.</p></div>
+          <div class="mfa-time-row"><span>EXPIRA EM</span><strong id="mfaChallengeCountdown" role="timer" aria-live="polite">Tempo restante: 02:00</strong></div>
+          <div id="mfaFactorField" class="rrn-mfa-factor" hidden><select id="mfaFactorSelect" aria-label="Dispositivo de autenticação"></select></div>
+          <label class="field mfa-code-field"><span>CÓDIGO DE SEGURANÇA</span><input id="mfaChallengeCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••" required><small>O código é atualizado automaticamente pelo aplicativo.</small></label>
+          <button type="submit" class="btn-primary" id="mfaChallengeButton">Confirmar e acessar <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="mfaChallengeMsg" role="status"></p>
+          <div class="mfa-bottom-row"><span><i>✓</i> Seus dados permanecem protegidos</span><button type="button" data-mfa-signout>Não é sua conta? Sair</button></div>
+        </section>
       </form>
       <section id="formMfaOffer" class="auth-form rrn-mfa-form rrn-mfa-challenge">
         <div class="rrn-mfa-topline"><span class="rrn-mfa-security-icon" aria-hidden="true"><span></span></span><div><strong>Proteja seu acesso</strong><small>SEGURANÇA DA CONTA · RECOMENDADO</small></div></div>
