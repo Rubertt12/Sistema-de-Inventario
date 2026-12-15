@@ -259,3 +259,16 @@ html,body{background:var(--rrn-auth-bg)}
 @media(max-width:900px){.auth-shell{display:block;overflow:visible}.brand-panel{display:none}.auth-panel{position:relative;left:auto;top:auto;bottom:auto;width:100%;min-height:100dvh;padding:24px 16px;transform:none!important}.auth-shell.is-register .auth-panel{transform:none!important}.auth-card{width:min(100%,494px);padding:30px}.mobile-brand{display:flex;align-items:center;gap:10px;margin-bottom:23px;color:#eff8fa;font-weight:800}.mobile-brand img{width:34px;height:34px;object-fit:contain}}
 @media(max-width:520px){.auth-card{padding:24px 20px}.auth-header{margin-bottom:20px}.auth-header h2{font-size:1.9rem}#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}.auth-switcher{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.brand-panel,.auth-panel,.auth-card,.auth-tab,.btn-primary,.field input{transition:none!important}}
+
+
+/* Correção dos ícones de visualizar senha: centralizados dentro do input */
+#formRegister .password-field,
+#formLogin .password-field{position:relative!important;display:block!important;width:100%!important;height:46px!important;min-height:46px!important}
+#formRegister .password-field input,
+#formLogin .password-field input{display:block!important;box-sizing:border-box!important;width:100%!important;height:46px!important;min-height:46px!important;padding-right:52px!important}
+#formRegister .password-field .password-toggle,
+#formLogin .password-field .password-toggle{position:absolute!important;z-index:4!important;top:50%!important;right:7px!important;bottom:auto!important;left:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#a9bac5!important;line-height:1!important}
+#formRegister .password-field .password-toggle:before,
+#formLogin .password-field .password-toggle:before{display:block!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 18px!important}
+#formRegister .password-field .password-toggle:hover,
+#formLogin .password-field .password-toggle:hover{background:rgba(169,186,197,.10)!important}
