@@ -354,3 +354,29 @@ html, body { background: var(--rrn-auth-bg); }
 .auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:3px}
 .auth-footer{margin-top:20px;padding-top:0;border:0;font-size:.68rem}
 @media(max-width:520px){.auth-card{width:min(100%,480px);padding:24px 20px}.auth-header{margin-bottom:20px}#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}}
+
+
+/* Ajuste fiel ao print enviado — formulário de cadastro */
+.auth-card{width:min(100%,494px);padding:clamp(28px,3vw,40px);border-radius:24px}
+#authTitle{font-size:clamp(2rem,2.5vw,2.25rem)}
+#authSubtitle{color:#e2e9ed;font-size:.9rem}
+#formRegister{gap:14px}
+#formRegister .register-identity-grid{grid-template-columns:1fr 1fr;gap:14px}
+#formRegister .field{min-width:0}
+#formRegister .field input{height:46px;min-height:46px;padding-left:43px;border-radius:9px;background-color:rgba(40,57,72,.76)}
+#formRegister .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#formRegister .icon-field{position:relative}
+#formRegister .icon-field:before{content:"";position:absolute;z-index:2;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);opacity:.8;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+#formRegister .icon-user:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
+#formRegister .icon-email:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E")}
+#formRegister .icon-lock:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bac5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+#formRegister .password-field input{padding-right:54px}
+#formRegister .password-toggle{right:5px;top:5px;bottom:5px;min-width:38px}
+#formRegister .btn-primary{margin-top:1px}
+#formRegister .form-message{margin:0}
+.auth-switcher{gap:14px;margin-top:20px}
+.auth-switch-divider{gap:13px}
+.auth-switcher .switch-to-login{min-height:45px;border:1px solid rgba(101,197,181,.55);border-radius:9px;background:transparent;color:#edf6fa}
+.auth-switcher .switch-to-login:hover{border-color:#83ddcf;background:rgba(101,197,181,.08)}
+.auth-footer{margin-top:20px;padding-top:0;border:0}
+@media(max-width:520px){#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}.auth-card{width:min(100%,480px);padding:24px 20px}}
