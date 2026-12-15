@@ -244,10 +244,11 @@ html,body{background:var(--rrn-auth-bg)}
 .form-message{min-height:0;margin:0;color:#a9c6c6;font-size:.78rem}
 #formLogin{gap:14px}
 #formLogin #forgotPasswordButton{align-self:flex-end;display:inline-flex;width:fit-content;margin:-5px 0 0;padding:3px 0;border:0;background:transparent;color:#8bd7c8;font-size:.78rem}
-.auth-switcher{display:flex;flex-direction:column;gap:13px;margin:19px 0 0;padding:0;border:0;background:transparent}
-.auth-switch-divider{display:flex;align-items:center;justify-content:center;width:100%;color:#93a4af}
+.auth-switcher{display:flex;flex-direction:column;gap:13px;margin:19px 0 0;padding:0;border:0!important;border-radius:0!important;background:transparent;box-shadow:none!important}
+.auth-switch-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;color:#93a4af}
 .auth-switch-divider span{display:none}
 .auth-switch-divider em{font-size:.78rem;font-style:normal}
+.auth-switch-divider:after{content:"";display:block;width:100%;height:1px;background:rgba(174,203,216,.16)}
 .auth-switcher .auth-tab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:45px;min-height:45px;margin:0;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#e6eff2;font-size:.82rem;font-weight:700;box-shadow:none}
 .auth-switcher .auth-tab:hover{background:rgba(101,197,181,.08)}
 .auth-switcher .auth-tab.active{display:none}
