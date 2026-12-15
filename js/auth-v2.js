@@ -55,9 +55,14 @@
 
     const registerForm = document.getElementById('formRegister');
     registerForm?.insertAdjacentHTML('afterend', `
-      <form id="formForgotPassword" class="auth-form" novalidate>
-        <div class="rrn-auth-back"><button type="button" data-auth-back>Voltar para o login</button></div>
-        <label class="field"><span>E-mail</span><input type="email" id="forgotEmail" placeholder="nome@empresa.com" autocomplete="email" required><small>Enviaremos um link seguro para você definir uma nova senha.</small></label>
+      <form id="formForgotPassword" class="auth-form recovery-form" novalidate>
+        <div class="rrn-auth-back"><button type="button" data-auth-back><span aria-hidden="true">←</span> Voltar para o login</button></div>
+        <div class="recovery-intro">
+          <div class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5V7.8A2.8 2.8 0 0 1 6.8 5h10.4A2.8 2.8 0 0 1 20 7.8v8.4a2.8 2.8 0 0 1-2.8 2.8H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m4 8 8 5 8-5M3 15.5l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <strong>Vamos recuperar seu acesso</strong>
+          <p>Informe o e-mail vinculado à sua conta. Você receberá um link para criar uma nova senha.</p>
+        </div>
+        <label class="field recovery-email-field"><span>Seu e-mail</span><input type="email" id="forgotEmail" placeholder="nome@empresa.com" autocomplete="email" required><small>Confira se digitou o endereço corretamente.</small></label>
         <button type="submit" class="btn-primary" id="forgotPasswordSubmit"><span>Enviar link de recuperação</span></button>
         <p class="form-message" id="forgotPasswordMsg" role="status"></p>
       </form>
