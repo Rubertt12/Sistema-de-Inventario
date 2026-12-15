@@ -8,6 +8,7 @@
   const requestedSlug = params.get('org');
   const panel = () => document.querySelector('.brand-panel');
   const DEFAULT_LOGIN_BACKGROUND = 'https://images.pexels.com/photos/4484155/pexels-photo-4484155.jpeg?auto=compress&dpr=1&h=1000&w=1600';
+  const REGISTER_BACKGROUND = 'https://images.pexels.com/photos/28426642/pexels-photo-28426642.jpeg?auto=compress&cs=tinysrgb&w=1800';
 
   function hexToRgba(hex, alpha) {
     const raw = String(hex || '#163A4D').replace('#', '').trim();
@@ -29,10 +30,11 @@
     const el = panel();
     if (!el) return;
 
-    const bg = backgroundUrl(brand);
+    const registering = document.getElementById('authShell')?.classList.contains('is-register');
+    const bg = registering ? REGISTER_BACKGROUND : backgroundUrl(brand);
     const clean = brand.login_background_overlay === false;
 
-    if (clean) {
+    if (clean && !registering) {
       el.style.setProperty('background-image', cssUrl(bg), 'important');
       el.dataset.rrnBackgroundMode = 'clean';
     } else {
@@ -70,6 +72,12 @@
 
   if (window.RRN_TENANT_BRANDING && Object.prototype.hasOwnProperty.call(window.RRN_TENANT_BRANDING, 'login_background_overlay')) {
     applyBrandBackground(window.RRN_TENANT_BRANDING);
+  }
+
+  const shell = document.getElementById('authShell');
+  if (shell) {
+    new MutationObserver(() => applyBrandBackground(window.RRN_TENANT_BRANDING || {}))
+      .observe(shell, { attributes: true, attributeFilter: ['class'] });
   }
 
   loadPublicPreference().catch(error => console.warn('RRN background mode:', error));
