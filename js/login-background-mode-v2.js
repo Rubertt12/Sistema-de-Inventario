@@ -18,6 +18,7 @@
   let lastMode = null;
   let backgroundIndex = -1;
   let lastBackground = '';
+  let lastCustomBackground = '';
 
   function hexToRgba(hex, alpha) {
     const raw = String(hex || '#163A4D').replace('#', '').trim();
@@ -48,14 +49,15 @@
     const mode = registering ? 'register' : 'login';
     const customBackground = String(brand.login_background_url || '').trim();
     const modeChanged = lastMode !== mode;
-    if (forceInitial || modeChanged || !lastBackground) {
+    if (customBackground) {
+      lastBackground = customBackground;
+      lastCustomBackground = customBackground;
+    } else if (forceInitial || modeChanged || !lastBackground || lastCustomBackground) {
       lastMode = mode;
-      if (customBackground) {
-        lastBackground = customBackground;
-      } else {
-        lastBackground = nextDefaultBackground();
-      }
+      lastCustomBackground = '';
+      lastBackground = nextDefaultBackground();
     }
+    if (modeChanged) lastMode = mode;
 
     // A imagem enviada pela própria empresa é fixa nos dois modos.
     // Sem imagem personalizada, o fundo padrão muda a cada alternância.
