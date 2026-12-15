@@ -199,3 +199,100 @@ html, body { background: var(--rrn-auth-bg); }
 @media (prefers-reduced-motion: reduce) {
   .auth-tab, .btn-primary, .field input { transition: none !important; }
 }
+
+
+/* Polimento visual da autenticação — sem alterar a geometria/animação dos painéis */
+#formLogin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#formLogin .field,
+#formRegister .field {
+  gap: 8px;
+}
+#formLogin .rrn-auth-link,
+#formLogin #forgotPasswordButton {
+  order: 3;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin: -2px 0 0;
+  padding: 4px 12px;
+  border: 1px solid rgba(101,197,181,.22);
+  border-radius: 999px;
+  color: #8bd7c8;
+  background: rgba(101,197,181,.07);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+#formLogin .rrn-auth-link:hover,
+#formLogin #forgotPasswordButton:hover {
+  border-color: rgba(101,197,181,.48);
+  color: #c1f4e9;
+  background: rgba(101,197,181,.14);
+}
+#formLogin #loginButton {
+  order: 4;
+  width: 100%;
+}
+#formLogin #loginMsg {
+  order: 5;
+}
+.auth-card {
+  border: 1px solid rgba(164,196,211,.18);
+  box-shadow: 0 26px 76px rgba(0,0,0,.30), 0 1px 0 rgba(255,255,255,.045) inset;
+}
+.auth-header h2 {
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.auth-tabs {
+  border: 1px solid rgba(164,196,211,.13);
+  background: rgba(4,13,20,.64);
+}
+.auth-tab {
+  min-height: 45px;
+  border-radius: 10px;
+  font-weight: 750;
+}
+.field input {
+  min-height: 50px;
+  border-radius: 12px;
+}
+.password-field {
+  align-items: stretch;
+}
+.password-toggle {
+  min-width: 66px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.btn-primary {
+  min-height: 51px;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.btn-primary:focus-visible,
+.auth-tab:focus-visible,
+.rrn-auth-link:focus-visible,
+.password-toggle:focus-visible {
+  outline: 3px solid rgba(101,197,181,.45);
+  outline-offset: 3px;
+}
+.auth-footer {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+@media (max-width: 900px) {
+  #formLogin { gap: 13px; }
+  #formLogin .rrn-auth-link,
+  #formLogin #forgotPasswordButton { align-self: flex-end; }
+  .auth-card { box-shadow: 0 20px 58px rgba(0,0,0,.28); }
+}
