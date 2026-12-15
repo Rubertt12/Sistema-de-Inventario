@@ -25,8 +25,8 @@
     const button = $('registerButton');
     if (!button) return;
     button.disabled = busy;
-    button.querySelector('span')?.replaceChildren(document.createTextNode(busy ? 'Criando acesso...' : 'Criar acesso'));
-    if (!button.querySelector('span')) button.textContent = busy ? 'Criando acesso...' : 'Criar acesso';
+    button.querySelector('span')?.replaceChildren(document.createTextNode(busy ? 'Criando conta...' : 'Criar conta'));
+    if (!button.querySelector('span')) button.textContent = busy ? 'Criando conta...' : 'Criar conta';
   }
 
   function showConfirmation(email) {
