@@ -45,7 +45,13 @@
     forgot.id = 'forgotPasswordButton';
     forgot.className = 'rrn-auth-link';
     forgot.textContent = 'Esqueci minha senha';
-    loginPasswordField?.insertAdjacentElement('afterend', forgot);
+    const loginForm = document.getElementById('formLogin');
+    const loginButton = document.getElementById('loginButton');
+    if (loginButton?.parentElement === loginForm) {
+      loginButton.insertAdjacentElement('afterend', forgot);
+    } else {
+      loginPasswordField?.insertAdjacentElement('afterend', forgot);
+    }
 
     const registerForm = document.getElementById('formRegister');
     registerForm?.insertAdjacentHTML('afterend', `
