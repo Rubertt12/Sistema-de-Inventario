@@ -465,3 +465,8 @@
   #formMfaChallenge .mfa-heading h2{font-size:1.55rem!important}
   #formMfaChallenge .mfa-bottom-row{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}
 }
+
+
+/* O formulário MFA só deve existir visualmente durante o desafio de autenticação. */
+#formMfaChallenge.rrn-mfa-challenge:not(.active){display:none!important}
+#formMfaChallenge.rrn-mfa-challenge.active{display:block!important}
