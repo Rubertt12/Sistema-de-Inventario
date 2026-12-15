@@ -103,6 +103,7 @@
     document.getElementById('tabRegister')?.classList.toggle('active', !login);
     document.getElementById('tabLogin')?.setAttribute('aria-selected', String(login));
     document.getElementById('tabRegister')?.setAttribute('aria-selected', String(!login));
+    document.getElementById('authCard')?.classList.toggle('is-register-form', !login);
     const switchHint = document.getElementById('authSwitchHint');
     if (switchHint) switchHint.textContent = login ? 'Ainda não tem uma conta?' : 'Já tem uma conta?';
     setHeader(login ? 'Acessar workspace' : 'Criar acesso', login
