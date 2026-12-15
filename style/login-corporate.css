@@ -303,3 +303,22 @@ html,body{background:var(--rrn-auth-bg)}
   background:rgba(91,190,174,.12);border-color:rgba(139,215,200,.34);color:#d0fff4;transform:translateY(-1px)
 }
 #formLogin #forgotPasswordButton:focus-visible{outline:2px solid #79d5c3;outline-offset:3px}
+
+
+/* Tela de recuperação de acesso */
+#formForgotPassword.recovery-form{gap:17px}
+#formForgotPassword .rrn-auth-back{margin:0 0 1px}
+#formForgotPassword .rrn-auth-back button{display:inline-flex;align-items:center;gap:7px;padding:5px 0;color:#9bb8bd;font-size:.76rem;font-weight:650;transition:color .2s}
+#formForgotPassword .rrn-auth-back button:hover{color:#baf1e5;text-decoration:none}
+#formForgotPassword .recovery-intro{display:flex;flex-direction:column;align-items:center;gap:10px;margin:1px 0 2px;text-align:center}
+#formForgotPassword .recovery-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(104,205,184,.24);border-radius:18px;background:linear-gradient(145deg,rgba(86,190,171,.17),rgba(86,190,171,.045));color:#8de0ce;box-shadow:0 9px 26px rgba(34,151,133,.10)}
+#formForgotPassword .recovery-icon svg{width:27px;height:27px}
+#formForgotPassword .recovery-intro strong{color:#eff8f7;font-size:1rem;font-weight:750;letter-spacing:-.02em}
+#formForgotPassword .recovery-intro p{max-width:330px;margin:0;color:#9aadb6;font-size:.78rem;line-height:1.6}
+#formForgotPassword .recovery-email-field{gap:8px}
+#formForgotPassword .recovery-email-field>span{color:#dce9e9;font-size:.78rem;font-weight:650}
+#formForgotPassword .recovery-email-field input{height:47px;border-radius:10px}
+#formForgotPassword .recovery-email-field small{margin-top:0;color:#8299a3;font-size:.7rem;line-height:1.45}
+#formForgotPassword #forgotPasswordSubmit{margin-top:1px}
+#formForgotPassword #forgotPasswordMsg{min-height:0;text-align:center;line-height:1.5}
+@media(max-width:520px){#formForgotPassword .recovery-icon{width:54px;height:54px;border-radius:16px}#formForgotPassword .recovery-intro p{font-size:.75rem}}
