@@ -126,10 +126,6 @@
     if (password !== passwordConfirm) {
       return setMessage('As senhas não conferem.', 'error');
     }
-    if (!$('acceptTerms')?.checked) {
-      return setMessage('Confirme os dados para solicitar seu acesso.', 'error');
-    }
-
     setBusy(true);
     setMessage('');
     try {
