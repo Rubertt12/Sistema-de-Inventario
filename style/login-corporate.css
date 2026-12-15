@@ -328,3 +328,29 @@ html, body { background: var(--rrn-auth-bg); }
 
 /* Alternador inferior inspirado no layout de referência */
 .auth-switcher{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 8px;margin:22px 0 0;padding:17px 0 0;border:0;border-top:1px solid rgba(174,203,216,.12);border-radius:0;background:transparent;color:#94a6b2;font-size:.82rem}.auth-switcher .auth-tab{min-height:auto;padding:3px 2px;border:0;border-radius:0;color:#78cbbb;background:transparent;box-shadow:none;font-size:.82rem;font-weight:800}.auth-switcher .auth-tab:hover{color:#b4eee3;text-decoration:underline;background:transparent}.auth-switcher .auth-tab.active{display:none}.auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:4px}.auth-switcher #authSwitchHint{color:#94a6b2}@media(max-width:520px){.auth-switcher{margin-top:18px;padding-top:15px}}
+
+
+/* Cadastro conforme referência: identidade em duas colunas e ação secundária contornada */
+.auth-card{width:min(100%,494px);padding:clamp(28px,3vw,40px);border-radius:24px}
+.auth-header{margin-bottom:26px}
+#formRegister{gap:14px}
+#formRegister .register-identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#formRegister .field input{min-height:46px}
+#formRegister .password-field{position:relative}
+#formRegister .password-field input{padding-right:58px}
+#formRegister .password-toggle{position:absolute;right:5px;top:5px;bottom:5px;min-width:42px;padding:0 7px;border:0;background:transparent;color:#91a6b3;font-size:0}
+#formRegister .password-toggle:before{content:"◉";font-size:16px}
+#formRegister .terms-check{font-size:.72rem;display:flex;align-items:flex-start;gap:8px}
+.register-extra{padding:1px 0;color:#9eb0bb;font-size:.75rem}
+.register-extra summary{cursor:pointer;color:#8ccfc2;font-weight:650}
+.register-extra .field{margin-top:10px}
+.auth-switcher{display:flex;flex-direction:column;gap:14px;margin:20px 0 0;padding:0;border:0;background:transparent}
+.auth-switch-divider{display:flex;align-items:center;gap:13px;width:100%;color:#8b9ba6}
+.auth-switch-divider span{height:1px;flex:1;background:rgba(174,203,216,.16)}
+.auth-switch-divider em{font-style:normal;font-size:.8rem}
+.auth-switcher .auth-tab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;padding:0 15px;border:1px solid rgba(101,197,181,.55);border-radius:10px;color:#e4f0f3;background:transparent;box-shadow:none;font-size:.83rem;font-weight:700}
+.auth-switcher .auth-tab:hover{border-color:#83ddcf;color:#fff;background:rgba(101,197,181,.08);text-decoration:none}
+.auth-switcher .auth-tab.active{display:none}
+.auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:3px}
+.auth-footer{margin-top:20px;padding-top:0;border:0;font-size:.68rem}
+@media(max-width:520px){.auth-card{width:min(100%,480px);padding:24px 20px}.auth-header{margin-bottom:20px}#formRegister .register-identity-grid{grid-template-columns:1fr;gap:12px}}
