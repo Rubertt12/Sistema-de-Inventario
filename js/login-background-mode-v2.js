@@ -7,8 +7,8 @@
   const params = new URLSearchParams(location.search);
   const requestedSlug = params.get('org');
   const panel = () => document.querySelector('.brand-panel');
-  const DEFAULT_LOGIN_BACKGROUND = 'https://images.pexels.com/photos/4484155/pexels-photo-4484155.jpeg?auto=compress&dpr=1&h=1000&w=1600';
-  const REGISTER_BACKGROUND = 'https://images.pexels.com/photos/28426642/pexels-photo-28426642.jpeg?auto=compress&cs=tinysrgb&w=1800';
+  const DEFAULT_LOGIN_BACKGROUND = 'https://images.pexels.com/photos/4484072/pexels-photo-4484072.jpeg?auto=compress&cs=tinysrgb&w=1800';
+  const REGISTER_BACKGROUND = DEFAULT_LOGIN_BACKGROUND;
 
   function hexToRgba(hex, alpha) {
     const raw = String(hex || '#163A4D').replace('#', '').trim();
@@ -38,8 +38,8 @@
       el.style.setProperty('background-image', cssUrl(bg), 'important');
       el.dataset.rrnBackgroundMode = 'clean';
     } else {
-      const primary = hexToRgba(brand.primary_color || '#163A4D', .90);
-      const secondary = hexToRgba(brand.secondary_color || '#2F7D78', .74);
+      const primary = hexToRgba(brand.primary_color || '#123b68', .82);
+      const secondary = hexToRgba(brand.secondary_color || '#24588a', .70);
       el.style.setProperty('background-image', `linear-gradient(145deg,${primary},${secondary}),${cssUrl(bg)}`, 'important');
       el.dataset.rrnBackgroundMode = 'overlay';
     }
