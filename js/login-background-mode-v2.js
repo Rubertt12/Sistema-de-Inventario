@@ -7,8 +7,17 @@
   const params = new URLSearchParams(location.search);
   const requestedSlug = params.get('org');
   const panel = () => document.querySelector('.brand-panel');
-  const DEFAULT_LOGIN_BACKGROUND = 'https://images.pexels.com/photos/4484072/pexels-photo-4484072.jpeg?auto=compress&cs=tinysrgb&w=1800';
-  const REGISTER_BACKGROUND = 'https://images.pexels.com/photos/4484071/pexels-photo-4484071.jpeg?auto=compress&cs=tinysrgb&w=1800';
+
+  // Fundos padrão: a cada alternância Login/Criar acesso, avança para
+  // outra fotografia. A imagem personalizada da empresa nunca é alternada.
+  const DEFAULT_BACKGROUNDS = [
+    'https://images.pexels.com/photos/4484072/pexels-photo-4484072.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    'https://images.pexels.com/photos/4484071/pexels-photo-4484071.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    'https://images.pexels.com/photos/4484155/pexels-photo-4484155.jpeg?auto=compress&dpr=1&h=1000&w=1600'
+  ];
+  let lastMode = null;
+  let backgroundIndex = -1;
+  let lastBackground = '';
 
   function hexToRgba(hex, alpha) {
     const raw = String(hex || '#163A4D').replace('#', '').trim();
@@ -22,19 +31,38 @@
     return `url(${JSON.stringify(String(url || ''))})`;
   }
 
-  function backgroundUrl(brand = {}) {
-    return brand.login_background_url || DEFAULT_LOGIN_BACKGROUND;
+  function nextDefaultBackground() {
+    if (DEFAULT_BACKGROUNDS.length < 2) return DEFAULT_BACKGROUNDS[0];
+    let next = (backgroundIndex + 1) % DEFAULT_BACKGROUNDS.length;
+    if (DEFAULT_BACKGROUNDS[next] === lastBackground) next = (next + 1) % DEFAULT_BACKGROUNDS.length;
+    backgroundIndex = next;
+    lastBackground = DEFAULT_BACKGROUNDS[next];
+    return lastBackground;
   }
 
-  function applyBrandBackground(brand = {}) {
+  function applyBrandBackground(brand = {}, forceInitial = false) {
     const el = panel();
     if (!el) return;
 
     const registering = document.getElementById('authShell')?.classList.contains('is-register');
-    const bg = registering ? REGISTER_BACKGROUND : backgroundUrl(brand);
+    const mode = registering ? 'register' : 'login';
+    const customBackground = String(brand.login_background_url || '').trim();
+    const modeChanged = lastMode !== mode;
+    if (forceInitial || modeChanged || !lastBackground) {
+      lastMode = mode;
+      if (customBackground) {
+        lastBackground = customBackground;
+      } else {
+        lastBackground = nextDefaultBackground();
+      }
+    }
+
+    // A imagem enviada pela própria empresa é fixa nos dois modos.
+    // Sem imagem personalizada, o fundo padrão muda a cada alternância.
+    const bg = customBackground || lastBackground || DEFAULT_BACKGROUNDS[0];
     const clean = brand.login_background_overlay === false;
 
-    if (clean && !registering) {
+    if (clean) {
       el.style.setProperty('background-image', cssUrl(bg), 'important');
       el.dataset.rrnBackgroundMode = 'clean';
     } else {
@@ -58,20 +86,19 @@
     const { data, error } = await client.rpc('get_public_tenant_branding_v2', { p_slug: requestedSlug });
     if (error) return console.warn('RRN background mode:', error.message || error);
     const brand = Array.isArray(data) ? data[0] : data;
-    if (brand) applyBrandBackground(brand);
+    if (brand) applyBrandBackground(brand, true);
   }
 
   window.addEventListener('rrn:tenantbranding', event => {
     const brand = event.detail || {};
-    if (Object.prototype.hasOwnProperty.call(brand, 'login_background_overlay')) {
-      applyBrandBackground(brand);
-    } else if (requestedSlug) {
-      setTimeout(() => loadPublicPreference().catch(() => undefined), 0);
-    }
+    // Atualização da identidade visual não deve trocar a foto por conta própria.
+    applyBrandBackground(brand, false);
   });
 
-  if (window.RRN_TENANT_BRANDING && Object.prototype.hasOwnProperty.call(window.RRN_TENANT_BRANDING, 'login_background_overlay')) {
-    applyBrandBackground(window.RRN_TENANT_BRANDING);
+  if (window.RRN_TENANT_BRANDING) {
+    applyBrandBackground(window.RRN_TENANT_BRANDING, true);
+  } else {
+    applyBrandBackground({}, true);
   }
 
   const shell = document.getElementById('authShell');
