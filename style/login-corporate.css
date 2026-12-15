@@ -324,3 +324,7 @@ html, body { background: var(--rrn-auth-bg); }
 }
 #formLogin #loginButton { order: initial; }
 #formLogin #loginMsg { order: initial; }
+
+
+/* Alternador inferior inspirado no layout de referência */
+.auth-switcher{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 8px;margin:22px 0 0;padding:17px 0 0;border:0;border-top:1px solid rgba(174,203,216,.12);border-radius:0;background:transparent;color:#94a6b2;font-size:.82rem}.auth-switcher .auth-tab{min-height:auto;padding:3px 2px;border:0;border-radius:0;color:#78cbbb;background:transparent;box-shadow:none;font-size:.82rem;font-weight:800}.auth-switcher .auth-tab:hover{color:#b4eee3;text-decoration:underline;background:transparent}.auth-switcher .auth-tab.active{display:none}.auth-switcher .auth-tab:focus-visible{outline:2px solid rgba(101,197,181,.6);outline-offset:4px}.auth-switcher #authSwitchHint{color:#94a6b2}@media(max-width:520px){.auth-switcher{margin-top:18px;padding-top:15px}}
