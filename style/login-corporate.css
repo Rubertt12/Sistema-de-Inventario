@@ -370,3 +370,104 @@ html, body { background: var(--rrn-auth-bg); }
   .auth-card { padding: 23px 18px; }
   .form-grid.two-columns { grid-template-columns: 1fr; }
 }
+
+
+/* Ajuste: manter a animação original de troca entre Entrar e Criar conta.
+   O redesign fica restrito ao conteúdo interno dos painéis. */
+@media (min-width: 901px) {
+  .auth-shell {
+    position: relative !important;
+    display: block !important;
+    overflow: hidden !important;
+    min-height: 100vh;
+    background: #080f17;
+  }
+  .brand-panel, .auth-panel {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 50% !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
+    transition: transform .62s cubic-bezier(.22,.61,.36,1), opacity .35s ease !important;
+    will-change: transform;
+  }
+  .brand-panel {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(0);
+  }
+  .auth-panel {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(0);
+    overflow-y: auto !important;
+  }
+  .auth-shell.is-register .brand-panel { transform: translateX(100%) !important; }
+  .auth-shell.is-register .auth-panel { transform: translateX(-100%) !important; }
+  .auth-card {
+    width: min(100%, 540px);
+    margin: auto;
+    padding: clamp(30px,3.1vw,48px);
+    border-radius: 26px;
+    transform: translateX(0);
+    transition: transform .5s ease, box-shadow .5s ease;
+  }
+  .auth-shell.is-register .auth-card { transform: translateX(-4px); }
+  .auth-header { margin-bottom: 22px; }
+  .auth-header h2 { font-size: clamp(2rem,2.5vw,2.55rem); }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 22px 0 25px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .auth-tab { min-height: 48px; border-radius: 10px; }
+  .auth-form { display: flex; flex-direction: column; gap: 17px; }
+  #formRegister .form-grid.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  #formRegister .field > small { line-height: 1.5; }
+  .field input { min-height: 51px; }
+  .btn-primary { min-height: 53px; margin-top: 4px; }
+}
+@media (max-width: 900px) {
+  .auth-shell {
+    display: block !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .brand-panel { display: none !important; }
+  .auth-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    transform: none !important;
+    transition: none !important;
+    padding: 22px 16px !important;
+  }
+  .auth-card {
+    width: min(100%,560px);
+    margin: auto;
+    transform: none !important;
+    padding: clamp(23px,5vw,34px);
+  }
+  #formRegister .form-grid.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  #formRegister .form-grid.two-columns { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-panel,.auth-panel,.auth-card,.auth-tab { transition: none !important; }
+}
