@@ -273,3 +273,12 @@ html,body{background:var(--rrn-auth-bg)}
 #formLogin .password-field .password-toggle:before{display:block!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 18px!important}
 #formRegister .password-field .password-toggle:hover,
 #formLogin .password-field .password-toggle:hover{background:rgba(169,186,197,.10)!important}
+
+
+/* Google OAuth placeholder */
+#formLogin .google-auth-button,#formRegister .google-auth-button{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;height:45px;min-height:45px;margin:2px 0 0;padding:0 14px;border:1px solid rgba(149,177,194,.24);border-radius:9px;background:rgba(255,255,255,.045);color:#edf4f7;font-size:.84rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#formLogin .google-auth-button:hover,#formRegister .google-auth-button:hover{background:rgba(255,255,255,.085);border-color:rgba(149,177,194,.42)}
+#formLogin .google-auth-button:active,#formRegister .google-auth-button:active{transform:scale(.99)}
+.google-auth-button svg{width:19px;height:19px;flex:0 0 19px}
+.google-auth-message{margin:-5px 0 0;color:#9aabb6;font-size:.72rem;line-height:1.45;text-align:center}
+.google-auth-message[hidden]{display:none!important}
