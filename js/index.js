@@ -21,6 +21,7 @@
     '/js/user-rename-modal-layer-fix.js',
     '/js/ticket-author-bridge.js',
     '/js/asset-history.js?v=20260817-1108',
+    '/js/devolucao-stock-io.js?v=20261228-1',
     '/js/dashboard-hotfix.js',
     '/js/equipment-list-performance.js',
     '/js/category-navigation-fix.js',
@@ -445,6 +446,7 @@
       await load('/js/ticket-author-bridge.js');
       installMachineLocationLazyWrapper();
       await load('/js/asset-history.js?v=20260817-1108');
+      await load('/js/devolucao-stock-io.js?v=20261228-1');
       await load('/js/dashboard-hotfix.js');
       await load('/js/equipment-list-performance.js');
       await load('/js/category-navigation-fix.js');
