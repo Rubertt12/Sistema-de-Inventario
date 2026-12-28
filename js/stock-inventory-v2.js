@@ -366,6 +366,7 @@
           <button type="button" class="primary" data-stock-add>＋ Cadastrar equipamento</button>
           <button type="button" data-stock-scan>📷 Leitura rápida</button>
           <button type="button" data-stock-import>📊 Importar Excel / CSV</button>
+          <button type="button" data-stock-export>⬇ Exportar estoque</button>
           <input type="file" data-stock-import-file accept=".xlsx,.xls,.csv,text/csv" hidden>
         </div>` : ''}
       </section>
@@ -412,12 +413,91 @@
     view.querySelector('[data-stock-scan]')?.addEventListener('click', openScanModal);
     const fileInput = view.querySelector('[data-stock-import-file]');
     view.querySelector('[data-stock-import]')?.addEventListener('click', () => fileInput?.click());
+    view.querySelector('[data-stock-export]')?.addEventListener('click', chooseStockExportFormat);
     fileInput?.addEventListener('change', async e => {
       const file = e.target.files?.[0];
       e.target.value = '';
       if (file) await handleImportFile(file);
     });
     window.RRN_ICONS?.decorateStatic?.(view);
+  }
+
+  function chooseStockExportFormat() {
+    document.getElementById('rrnStockExportFormat')?.remove();
+    const modal = createModal('rrnStockExportFormat', `
+      <div class="rrn-stock-dialog-head"><div><h3>Exportar estoque da TI</h3><p>Escolha o formato para baixar os equipamentos disponíveis no estoque.</p></div><button class="rrn-stock-close" data-modal-close aria-label="Fechar">×</button></div>
+      <div class="rrn-stock-dialog-actions" style="justify-content:stretch">
+        <button type="button" data-stock-export-format="txt" style="flex:1">TXT</button>
+        <button type="button" class="primary" data-stock-export-format="xlsx" style="flex:1">Excel (.xlsx)</button>
+      </div>
+    `);
+    modal.querySelector('[data-stock-export-format="txt"]')?.addEventListener('click', () => { closeModal('rrnStockExportFormat'); exportStockTxt(); });
+    modal.querySelector('[data-stock-export-format="xlsx"]')?.addEventListener('click', async () => { closeModal('rrnStockExportFormat'); await exportStockExcel(); });
+  }
+
+  function collectStockExport() {
+    return {
+      produto: 'Sustein - Estoque TI',
+      exportadoEm: nowIso(),
+      total: stockRecords().length,
+      equipamentos: stockRecords().map(row => ({ ...row.asset, origemRegistro: row.source, setorOrigem: row.sectorName }))
+    };
+  }
+
+  function downloadStockFile(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportStockTxt() {
+    const data = collectStockExport();
+    downloadStockFile(new Blob([JSON.stringify(data, null, 2)], { type: 'text/plain;charset=utf-8' }), `sustein-estoque-ti-${new Date().toISOString().slice(0,10)}.txt`);
+    toast(`Exportação TXT concluída: ${data.total} equipamento(s).`);
+  }
+
+  async function exportStockExcel() {
+    try {
+      let XLSX = window.XLSX;
+      if (!XLSX) {
+        if (!window.__RRN_STOCK_XLSX_PROMISE__) {
+          window.__RRN_STOCK_XLSX_PROMISE__ = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+            script.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error('Biblioteca Excel indisponível.'));
+            script.onerror = () => reject(new Error('Não foi possível carregar o suporte a Excel. Verifique a conexão.'));
+            document.head.appendChild(script);
+          });
+        }
+        XLSX = await window.__RRN_STOCK_XLSX_PROMISE__;
+      }
+      const data = collectStockExport();
+      const wb = XLSX.utils.book_new();
+      const rows = [['Patrimônio / Etiqueta','Número de série','Tipo','Fabricante','Modelo','Setor de origem','Situação','ID','Registro JSON']];
+      data.equipamentos.forEach(asset => rows.push([
+        asset.etiqueta || asset.patrimonio || '',
+        asset.serial || asset.numeroSerie || '',
+        asset.tipoMaquina || asset.tipo || '',
+        asset.fabricante || '',
+        asset.modelo || '',
+        asset.setorOrigem || '',
+        asset.situacaoPatrimonial || 'estoque',
+        asset.id || '',
+        JSON.stringify(asset)
+      ]));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Estoque TI');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Campo','Valor'],['Total de equipamentos',data.total],['Exportado em',data.exportadoEm]]), 'Informações');
+      const bytes = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      downloadStockFile(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `sustein-estoque-ti-${new Date().toISOString().slice(0,10)}.xlsx`);
+      toast(`Exportação Excel concluída: ${data.total} equipamento(s).`);
+    } catch (error) {
+      toast(error.message || 'Falha ao exportar estoque em Excel.');
+    }
   }
 
   function toast(message) {
