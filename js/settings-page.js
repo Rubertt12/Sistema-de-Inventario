@@ -390,19 +390,50 @@
     reader.readAsText(file, 'UTF-8');
   }
 
+  function chooseBackupFormat(action) {
+    document.getElementById('rrnBackupFormatDialog')?.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'rrnBackupFormatDialog';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'rrnBackupFormatTitle');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:20px;';
+    const panel = document.createElement('div');
+    panel.style.cssText = 'width:min(420px,100%);padding:24px;border-radius:18px;background:var(--rrn-card,var(--card-bg,#18232d));color:var(--rrn-text,#fff);border:1px solid var(--rrn-border,rgba(255,255,255,.14));box-shadow:0 20px 70px rgba(0,0,0,.4);';
+    panel.innerHTML = '<h2 id="rrnBackupFormatTitle" style="margin:0 0 8px;font-size:20px;">Escolher formato</h2><p style="margin:0 0 20px;opacity:.75;">Selecione o formato do backup completo do sistema.</p><div style="display:grid;gap:10px;"><button type="button" data-format="txt" style="padding:14px;border-radius:12px;border:1px solid var(--rrn-border,rgba(255,255,255,.18));background:transparent;color:inherit;text-align:left;cursor:pointer;"><strong>TXT</strong><br><small>Arquivo de texto com todos os dados e estrutura original.</small></button><button type="button" data-format="xlsx" style="padding:14px;border-radius:12px;border:1px solid var(--rrn-border,rgba(255,255,255,.18));background:transparent;color:inherit;text-align:left;cursor:pointer;"><strong>Excel (.xlsx)</strong><br><small>Planilha com abas separadas para cada categoria.</small></button></div><button type="button" data-cancel style="margin-top:16px;padding:10px 14px;border:0;background:transparent;color:inherit;cursor:pointer;">Cancelar</button>';
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+    const close = () => overlay.remove();
+    panel.querySelector('[data-cancel]').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    panel.querySelectorAll('[data-format]').forEach(button => button.addEventListener('click', async () => {
+      const format = button.dataset.format;
+      close();
+      if (action === 'export') {
+        try {
+          if (format === 'txt' && typeof window.exportarBackupTXT === 'function') window.exportarBackupTXT();
+          else if (format === 'xlsx' && typeof window.exportarBackupExcel === 'function') await window.exportarBackupExcel();
+          else toast('O módulo de backup não carregou.', 'error');
+        } catch (error) { toast(error.message || 'Falha ao exportar backup.', 'error'); }
+        return;
+      }
+      const input = $('jsonInput');
+      if (!input) return toast('Campo de importação não encontrado.', 'error');
+      input.accept = format === 'txt' ? '.txt,.json,application/json,text/plain' : '.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';
+      input.value = '';
+      input.click();
+    }));
+  }
+
   function bindData() {
-    $('exportBackupBtn')?.addEventListener('click', () => {
-      if (typeof window.exportarBackupJSON === 'function') window.exportarBackupJSON();
-      else toast('O módulo de backup não carregou.', 'error');
-    });
-    $('importBackupBtn')?.addEventListener('click', () => $('jsonInput')?.click());
+    $('exportBackupBtn')?.addEventListener('click', () => chooseBackupFormat('export'));
+    $('exportCsvBtn')?.addEventListener('click', () => chooseBackupFormat('export'));
+    $('importBackupBtn')?.addEventListener('click', () => chooseBackupFormat('import'));
+    $('importCsvBtn')?.addEventListener('click', () => chooseBackupFormat('import'));
     $('jsonInput')?.addEventListener('change', event => {
-      if (typeof window.importarBackupJSON === 'function') window.importarBackupJSON(event);
+      if (typeof window.importarBackupArquivo === 'function') window.importarBackupArquivo(event);
       else toast('O módulo de backup não carregou.', 'error');
     });
-    $('exportCsvBtn')?.addEventListener('click', exportCsv);
-    $('importCsvBtn')?.addEventListener('click', () => $('csvInputSettings')?.click());
-    $('csvInputSettings')?.addEventListener('change', importCsv);
   }
 
   function bindSecurity() {
