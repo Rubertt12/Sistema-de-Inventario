@@ -98,6 +98,21 @@
     if (document.body && finalLink.parentNode !== document.body) document.body.appendChild(finalLink);
   }
 
+  function ensureVisualRefresh() {
+    const target = document.body || document.head;
+    if (!target) return;
+    const marker = 'data-rrn-visual-refresh';
+    let link = document.querySelector(`link[${marker}]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/style/rrn-visual-refresh-v1.css?v=20261229-1';
+      link.setAttribute(marker, '1');
+    }
+    if (document.body && link.parentNode !== document.body) document.body.appendChild(link);
+    else if (!link.parentNode) target.appendChild(link);
+  }
+
   function ensureFooter() {
     const path = location.pathname.toLowerCase();
     if (path === '/' || path.endsWith('/index.html')) return;
@@ -171,6 +186,7 @@
     ensureFinalDashboardCascade();
     ensureContrastCascade();
     ensureFooter();
+    ensureVisualRefresh();
     bindThemeButtons();
     mountSecurityLink();
   }
