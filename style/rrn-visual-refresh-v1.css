@@ -116,6 +116,7 @@ body main{color:var(--rrn-text)}
 .rrn-map-location-row strong,.rrn-map-list-head h3{color:var(--rrn-heading)!important}
 .rrn-map-location-row small,.rrn-map-list-head small{color:var(--rrn-muted)!important}
 :root[data-theme="dark"] .rrn-map-canvas{background:#142333!important}
+:root[data-theme="dark"] .rrn-map-canvas .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(.86) contrast(.9)}
 :root[data-theme="dark"] .leaflet-popup-content-wrapper,:root[data-theme="dark"] .leaflet-popup-tip{background:#172638!important;color:#E7F0F7!important}
 :root[data-theme="dark"] .rrn-map-popup>strong,:root[data-theme="dark"] .rrn-map-popup-stats b{color:#EAF3FA!important}
 :root[data-theme="dark"] .rrn-map-popup small,:root[data-theme="dark"] .rrn-map-popup-stats span{color:#B4C5D4!important}
