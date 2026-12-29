@@ -1,0 +1,32 @@
+/* RRN Manager — refinamento visual transversal por tela. Somente apresentação. */
+:root{--rrn2-bg:#f3f6fa;--rrn2-surface:#fff;--rrn2-soft:#f7f9fc;--rrn2-line:#e1e8f0;--rrn2-ink:#172b40;--rrn2-muted:#687b8e;--rrn2-accent:#159d98;--rrn2-shadow:0 12px 32px rgba(22,45,69,.07)}
+:root[data-theme="dark"]{--rrn2-bg:#0b1521;--rrn2-surface:#122131;--rrn2-soft:#17283a;--rrn2-line:#263b50;--rrn2-ink:#edf4fa;--rrn2-muted:#9fb1c2;--rrn2-accent:#55c7c0;--rrn2-shadow:0 16px 38px rgba(0,0,0,.22);color-scheme:dark}
+body{background:var(--rrn2-bg)!important;color:var(--rrn2-ink)!important;font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+body :is(h1,h2,h3,h4,strong){color:var(--rrn2-ink)} body :is(p,small,.muted,.eyebrow){color:var(--rrn2-muted)}
+body :is(input,select,textarea){background:var(--rrn2-surface)!important;color:var(--rrn2-ink)!important;border:1px solid var(--rrn2-line)!important;border-radius:11px!important;min-height:40px}
+body :is(input,select,textarea):focus{outline:0!important;border-color:var(--rrn2-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rrn2-accent) 17%,transparent)!important}
+body :is(button,.btn-primary,.btn-secondary,.settings-primary-btn,.settings-ghost-btn,.store-btn,.rrn-tree-back){border-radius:11px!important;font-weight:650}
+body :is(.panel,.settings-card,.tenant-card,.auth-card,.recovery-card,.bill-plan,.rrn-tree-guide,.rrn-tree-toolbar,.rrn-ticket-tree,.config-modal,.modal-content){background:var(--rrn2-surface)!important;border:1px solid var(--rrn2-line)!important;border-radius:18px!important;box-shadow:var(--rrn2-shadow)!important;color:var(--rrn2-ink)!important}
+body :is(.topbar,.settings-topbar,.store-topbar,.bill-topbar,.rrn-tree-topbar,.navbar){background:linear-gradient(110deg,#10283e,#1a4962)!important;color:#fff!important;border:0!important;box-shadow:0 8px 24px rgba(8,25,40,.16)!important}
+body :is(.topbar,.settings-topbar,.store-topbar,.bill-topbar,.rrn-tree-topbar,.navbar) :is(a,strong,span,h1){color:#fff!important}
+body :is(.btn-primary,.settings-primary-btn,.store-btn.primary){background:var(--rrn2-accent)!important;border-color:var(--rrn2-accent)!important;color:#fff!important}
+body :is(.btn-secondary,.btn-ghost,.settings-ghost-btn,.store-btn.ghost){background:var(--rrn2-soft)!important;border:1px solid var(--rrn2-line)!important;color:var(--rrn2-ink)!important}
+body :is(th){background:var(--rrn2-soft)!important;color:var(--rrn2-ink)!important} body :is(td){border-color:var(--rrn2-line)!important}
+#setoresContainer{gap:16px!important} #setoresContainer :is(.setor-card,.card,.rrn-setor-card){background:var(--rrn2-surface)!important;border:1px solid var(--rrn2-line)!important;border-radius:16px!important;box-shadow:var(--rrn2-shadow)!important}
+body :is(.rrn-home-hero,.rrn-map-hero,.rrn-stock-hero,.rrn-dashboard-overview,.rrn-stock-panel,.rrn-map-panel,.rrn-kpi,.rrn-map-kpi,.rrn-stock-kpi){background:var(--rrn2-surface)!important;border:1px solid var(--rrn2-line)!important;border-radius:16px!important;box-shadow:var(--rrn2-shadow)!important}
+.settings-shell,.admin-shell,.store-shell{max-width:1500px!important;gap:20px!important}
+body :is(.settings-sidebar,.admin-sidebar){background:var(--rrn2-surface)!important;border:1px solid var(--rrn2-line)!important;border-radius:18px!important;box-shadow:var(--rrn2-shadow)!important}
+body :is(.settings-nav,.admin-nav) :is(a,button){border-radius:10px!important}
+body :is(.settings-nav,.admin-nav) .active{background:color-mix(in srgb,var(--rrn2-accent) 13%,var(--rrn2-surface))!important;color:var(--rrn2-accent)!important}
+.settings-grid,.settings-grid-two,.kpi-grid{gap:14px!important}
+.settings-card{padding:clamp(16px,2vw,24px)!important}.settings-card-head{border-bottom:1px solid var(--rrn2-line)!important;padding-bottom:14px!important;margin-bottom:16px!important}
+.table-wrap{overflow:auto;border:1px solid var(--rrn2-line)!important;border-radius:14px!important}.table-wrap table{min-width:620px}
+.auth-card,.recovery-card{padding:clamp(22px,4vw,38px)!important}.auth-form .field,.recovery-card .field{margin-bottom:14px}
+.auth-tabs,.auth-switcher{background:var(--rrn2-soft)!important;border:1px solid var(--rrn2-line)!important;border-radius:13px!important;padding:5px!important}.auth-tab{border-radius:9px!important}
+.rrn-tree-shell{max-width:1440px!important}.rrn-tree-hero,.rrn-tree-guide,.rrn-tree-toolbar,.rrn-ticket-tree{padding:clamp(16px,2vw,24px)!important}.rrn-tree-stats{gap:12px!important}
+.store-tabs{display:flex;gap:7px!important;flex-wrap:wrap}.store-tab{border-radius:10px!important}.store-tab.active{background:var(--rrn2-accent)!important;color:#fff!important}.store-view{min-width:0}.store-view .panel{padding:clamp(15px,2vw,22px)!important}.store-view table{min-width:680px}
+.bill-shell{max-width:1180px!important}.bill-plan{padding:24px!important}.bill-plan.featured{border:2px solid var(--rrn2-accent)!important;transform:translateY(-3px)}
+.landing-header{box-shadow:0 5px 22px rgba(8,25,40,.08)!important}.landing-feature,.landing-business-card,.landing-url-card,.landing-video-shell{border-radius:16px!important}.landing-btn{border-radius:11px!important}
+.modal-content,.config-modal{max-width:min(94vw,760px)!important;max-height:88vh!important;overflow:auto!important}
+@media(max-width:900px){.admin-shell,.settings-shell,.store-shell{grid-template-columns:1fr!important}.admin-sidebar,.settings-sidebar{position:static!important;width:100%!important}.admin-nav,.settings-nav{display:flex!important;overflow-x:auto!important;gap:6px!important}.admin-nav a,.admin-nav button,.settings-nav a,.settings-nav button{flex:0 0 auto!important}.settings-grid,.settings-grid-two{grid-template-columns:1fr!important}.store-view .kpis,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.auth-shell,.recovery-shell{display:flex!important;flex-direction:column!important}.auth-card,.recovery-card{width:calc(100% - 24px)!important;margin:12px auto!important}.admin-content,.settings-content,.store-view{min-width:0!important;width:100%!important}.admin-content .panel,.settings-card,.store-view .panel{padding:15px!important}.bill-shell{padding:18px 12px!important}.bill-plans-grid{grid-template-columns:1fr!important}.bill-plan.featured{transform:none}.store-tabs{overflow-x:auto!important;flex-wrap:nowrap!important}.store-tab{flex:0 0 auto!important}.store-view .kpis,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal-content,.config-modal{width:calc(100vw - 20px)!important;margin:10px!important}}
